@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gracias, Pedro · D&amp;O</title>
+<meta name="claude:search" content="Landing de agradecimiento móvil de una agencia digital para un cliente, con una introducción animada del logotipo, una pantalla de agradecimiento y la revelación de un regalo audiovisual. El botón final abre WhatsApp con un mensaje preparado para solicitar el regalo. Estética editorial en verde profundo, champán y marfil con tipografía Bodoni.">
+<meta name="theme-color" content="#091B17">
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="assets/pedro_logo_alpha.png" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{color-scheme:dark;--v:#172D29;--d:#091B17;--li:#0F3A2F;--c:#C4AA7C;--m:#F3EFE6;--g:#D0B581;--b:#2443D6;--ff:'Bodoni Moda',Didot,Georgia,'Times New Roman',serif;--fs:'Manrope',-apple-system,'Segoe UI',Arial,sans-serif;--e:cubic-bezier(.16,1,.3,1);--pad:max(22px,env(safe-area-inset-left))}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--d);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--d);color:var(--m);font:400 16px/1.5 var(--fs);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,svg{display:block;max-width:100%}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--g);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- fondo: luz verde suave + líneas doradas casi imperceptibles (capas estáticas, solo transform) ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 70% at 50% 42%,#123d31 0%,#0c261f 45%,var(--d) 100%)}
+.bg .sheen{position:absolute;left:-60%;top:-30%;width:220%;height:160%;background:linear-gradient(112deg,transparent 30%,rgba(60,130,100,.16) 42%,transparent 50%,transparent 58%,rgba(60,130,100,.12) 66%,transparent 76%);animation:drift 18s ease-in-out infinite alternate;will-change:transform}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes drift{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,-2%,0)}}
+.paused .bg .sheen{animation-play-state:paused}
+
+/* ---------- intro del logotipo ---------- */
+.intro{display:none}
+.js .intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--li);padding:var(--pad)}
+.lw{position:relative;width:min(78vw,420px);aspect-ratio:987/261;overflow:hidden}
+.lw img{width:100%;height:100%;opacity:0;transform:translate3d(0,16px,0) scale(.96)}
+.lw .shine{position:absolute;inset:0;-webkit-mask:url(assets/pedro_logo_alpha.png) center/100% 100% no-repeat;mask:url(assets/pedro_logo_alpha.png) center/100% 100% no-repeat;overflow:hidden;opacity:0}
+.lw .shine::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.85) 50%,transparent);transform:translate3d(-130%,0,0) skewX(-14deg)}
+.warm{position:absolute;width:140vmax;height:140vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(208,181,129,.13),transparent 70%);opacity:0;pointer-events:none}
+.skip{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;min-width:44px;padding:12px 14px;border:0;background:none;color:rgba(243,239,230,.6);font:600 10.5px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.play .lw img{animation:logoIn .8s var(--e) .12s forwards,logoOut .4s cubic-bezier(.4,0,.2,1) 1.3s forwards}
+.play .lw .shine{animation:shineVis .55s linear .58s forwards}
+.play .lw .shine::before{animation:shineX .55s cubic-bezier(.45,0,.25,1) .58s forwards}
+.play .warm{animation:warm 1.3s ease-out .05s forwards}
+.play.intro{animation:introOut .45s cubic-bezier(.4,0,.2,1) 1.35s forwards}
+@keyframes logoIn{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes logoOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.025)}}
+@keyframes shineVis{0%{opacity:0}15%,80%{opacity:.7}100%{opacity:0}}
+@keyframes shineX{to{transform:translate3d(390%,0,0) skewX(-14deg)}}
+@keyframes warm{0%{opacity:0;transform:scale(.85)}60%{opacity:1}100%{opacity:.6;transform:scale(1)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* ---------- página ---------- */
+.app{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) var(--pad) max(16px,env(safe-area-inset-bottom));max-width:1120px;margin:0 auto}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 16px;border-bottom:1px solid rgba(196,170,124,.2)}
+.hd .do{width:clamp(58px,15vw,84px);height:auto}
+.hd .pr{width:clamp(118px,34vw,178px);height:auto}
+main{flex:1;display:grid;place-items:center;padding:clamp(28px,7vh,72px) 0}
+.panel{grid-area:1/1;width:100%;max-width:620px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.eb{font:600 clamp(9.5px,2.6vw,11.5px)/1.3 var(--fs);letter-spacing:.32em;text-transform:uppercase;color:var(--g);margin:0 0 clamp(18px,4.5vw,28px)}
+h1,h2{font:400 clamp(46px,15.5vw,104px)/1.02 var(--ff);letter-spacing:.005em;margin:0;color:var(--m)}
+h2{font-size:clamp(38px,12.4vw,86px);line-height:1.08}
+h1 em,h2 em{font-style:italic;color:var(--g);letter-spacing:.02em}
+.ln{display:block;overflow:hidden;padding:0 .14em .1em;margin:0 -.14em -.1em}
+.ln>span{display:block}
+.rule{width:44px;height:1px;background:var(--c);margin:clamp(22px,5vw,32px) 0 clamp(18px,4vw,24px);transform-origin:center}
+.p1 .t1{font-size:clamp(15px,4.2vw,19px);margin:0 0 4px}
+.p1 .t2{font-size:clamp(13px,3.6vw,16px);color:rgba(243,239,230,.78);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;cursor:pointer;text-decoration:none;border-radius:2px;transition:background-color .35s var(--e),border-color .35s var(--e),color .35s var(--e)}
+.discover{margin-top:clamp(36px,9vw,56px);padding:14px 32px;border:1px solid rgba(196,170,124,.6);background:rgba(9,27,23,.25);font:600 11.5px/1 var(--fs);letter-spacing:.24em;text-transform:uppercase;color:var(--g)}
+.discover:hover{background:rgba(196,170,124,.1);border-color:var(--g)}
+.discover .ar{display:inline-block;letter-spacing:0}
+.gift{width:clamp(58px,15vw,78px);margin:clamp(24px,6vw,34px) 0 clamp(18px,4.6vw,24px);color:var(--c)}
+.gift path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.p2 .t1{font-size:clamp(14.5px,4vw,18px);margin:0;line-height:1.55}
+.wa{margin-top:clamp(28px,7vw,40px);width:100%;max-width:420px;padding:16px 22px;background:var(--g);color:#16241f;font:700 clamp(14px,3.9vw,16px)/1.2 var(--fs);border:0}
+.wa:hover{background:#dcc492}
+.sign{font:400 italic clamp(13px,3.6vw,15px)/1.4 var(--ff);color:rgba(208,181,129,.85);margin:20px 0 0;letter-spacing:.03em}
+.back{margin-top:18px;min-height:44px;padding:10px 12px;border:0;background:none;color:rgba(243,239,230,.5);font:600 10.5px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.back:hover{color:var(--m)}
+.ft{padding:16px 0 6px;border-top:1px solid rgba(196,170,124,.2);text-align:center;font:700 clamp(9px,2.5vw,10.5px)/1.4 var(--fs);letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+.demo{margin-top:16px;width:100%;max-width:420px;text-align:left;padding:16px;border:1px solid rgba(196,170,124,.35);background:rgba(9,27,23,.6);font-size:14px}
+.demo b{display:block;color:var(--g);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.demo q{display:block;quotes:none;margin:0 0 12px;color:rgba(243,239,230,.9)}
+
+/* ---------- coreografía (solo transform y opacity) ---------- */
+.js .p2{visibility:hidden}
+.js .a{opacity:0}
+.js .ln>span{opacity:1;transform:translate3d(0,108%,0)}
+.js .rule{transform:scaleX(0)}
+.js .hd{opacity:0;transform:translate3d(0,-6px,0)}
+.js .ft{opacity:0}
+.js .gift path{stroke-dasharray:1;stroke-dashoffset:1}
+.in .ln>span{transform:none;transition:transform .82s var(--e) var(--t,0s)}
+.in .a{opacity:1;transform:none;transition:opacity .7s var(--e) var(--t,0s),transform .7s var(--e) var(--t,0s)}
+.in .rule{transform:none;transition:transform .7s var(--e) var(--t,0s)}
+.in .gift path{stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.2,1) var(--t,0s)}
+.js .a.up{transform:translate3d(0,12px,0)}
+.on .hd,.on .ft{opacity:1;transform:none;transition:opacity .6s var(--e),transform .6s var(--e)}
+.p2.vis{visibility:visible}
+.panel .out{opacity:0!important;transform:translate3d(0,-22px,0) scale(1.05)!important;transition:opacity .36s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1)!important}
+.wipe{position:fixed;inset:-20% -60%;z-index:5;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(196,170,124,.0) 41%,rgba(196,170,124,.16) 47%,rgba(243,226,186,.22) 50%,rgba(196,170,124,.16) 53%,transparent 59%);transform:translate3d(-70%,0,0);opacity:0}
+.wipe.go{animation:wipe .78s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wipe{0%{opacity:0;transform:translate3d(-70%,0,0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(70%,0,0)}}
+@media (min-width:900px){.app{padding-left:48px;padding-right:48px}.panel{max-width:720px}}
+@media (max-height:620px){main{padding:20px 0}.discover{margin-top:28px}.gift{margin:16px 0 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .intro{display:none}.js .a,.js .ln>span,.js .rule,.js .hd,.js .ft,.js .gift path{opacity:1;transform:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+ <div class="sheen"></div>
+ <svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#C4AA7C" stroke-width=".6" opacity=".09"><path d="M58 -20C20 180 120 300 60 470S40 760 120 900"/><path d="M74 -20C40 190 138 300 78 470S60 760 138 900" opacity=".7"/><path d="M350 -30C300 120 392 260 340 420S300 700 372 900" opacity=".8"/></g></svg>
+</div>
+
+<div class="intro" id="intro">
+ <div class="warm" aria-hidden="true"></div>
+ <div class="lw"><img src="assets/pedro_logo_alpha.png" width="987" height="261" alt="Pedro Rojas, experto en ventas" fetchpriority="high" decoding="async"><span class="shine" aria-hidden="true"></span></div>
+ <button class="skip" type="button" id="skip">Omitir</button>
+</div>
+
+<div class="app" id="app">
+ <header class="hd">
+  <img class="do" src="assets/do_marca_web.svg" width="480" height="235" alt="D&amp;O Agencia Digital">
+  <img class="pr" src="assets/pedro_logo_alpha.png" width="987" height="261" alt="Pedro Rojas, experto en ventas">
+ </header>
+ <main>
+  <section class="panel p1" id="p1" aria-labelledby="h1">
+   <p class="eb a" style="--t:0s">Una marca. Una historia.</p>
+   <h1 id="h1" tabindex="-1"><span class="ln"><span style="--t:.08s">Gracias,</span></span><span class="ln"><span style="--t:.2s"><em>Pedro.</em></span></span></h1>
+   <div class="rule" style="--t:.38s" aria-hidden="true"></div>
+   <p class="t1 a up" style="--t:.44s">Tu experiencia merece dejar huella.</p>
+   <p class="t2 a up" style="--t:.52s">Gracias por permitirnos conocer tu historia.</p>
+   <button class="btn discover a up" style="--t:.64s" type="button" id="discover">Descubrir <span class="ar" aria-hidden="true">↓</span></button>
+  </section>
+  <section class="panel p2" id="p2" aria-labelledby="h2" aria-hidden="true" inert>
+   <p class="eb a" style="--t:.02s">De nosotros para ti</p>
+   <h2 id="h2" tabindex="-1"><span class="ln"><span style="--t:.06s">Un detalle.</span></span><span class="ln"><span style="--t:.18s"><em>Tu regalo.</em></span></span></h2>
+   <svg class="gift" viewBox="0 0 64 64" aria-hidden="true" style="--t:.3s"><path pathLength="1" d="M32 8 56 20 32 32 8 20Z"/><path pathLength="1" d="M12 28V46L32 57 52 46V28"/><path pathLength="1" d="M32 38V57"/><path pathLength="1" d="M12 28 32 38 52 28"/></svg>
+   <p class="t1 a up" style="--t:.42s">Contenido audiovisual creado<br>especialmente para tu marca.</p>
+   <a class="btn wa a up" style="--t:.56s" id="wa" href="#" rel="noopener">Recibir mi regalo por WhatsApp</a>
+   <div class="demo" id="demo" hidden role="status"><b>WhatsApp aún no está vinculado</b><q id="dmsg"></q><button class="btn discover" style="margin:0;padding:10px 18px" type="button" id="copy">Copiar mensaje</button> <span id="cst"></span></div>
+   <p class="sign a" style="--t:.7s">Con aprecio, David y Oliver.</p>
+   <button class="back a" style="--t:.78s" type="button" id="back">↺ Volver al inicio</button>
+  </section>
+ </main>
+ <footer class="ft">Bien construida &amp; bien contada</footer>
+</div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script>
+{
+/* ===== CONFIGURACIÓN: número con código de país, sin +, espacios ni guiones ===== */
+const WHATSAPP_NUMBER='593994046073';
+const MENSAJE='¡Hola, David y Oliver! Muchas gracias por este detalle y por todo el trabajo que realizaron para mi marca. Me encantaría recibir los videos que prepararon para mí. ¡Gracias, equipo D&O!';
+
+const $=s=>document.getElementById(s),root=document.documentElement,app=$('app'),intro=$('intro'),p1=$('p1'),p2=$('p2'),wipe=$('wipe');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let busy=false,introDone=false,timers=[];
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+
+function showPage(){app.classList.add('on');p1.classList.add('in')}
+function endIntro(){if(introDone)return;introDone=true;timers.forEach(clearTimeout);timers=[];intro.remove();showPage()}
+function startIntro(){
+  if(RM){endIntro();return}
+  intro.classList.add('play');
+  later(showPage,1450);      // el agradecimiento entra mientras el verde del intro se disuelve
+  later(endIntro,1820);      // capa eliminada a los 1,8 s
+}
+$('skip').addEventListener('click',endIntro);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!introDone)endIntro()});
+const logo=intro.querySelector('img');
+if(RM)endIntro();
+else if(logo.complete&&logo.naturalWidth)startIntro();
+else{const t=setTimeout(endIntro,1200);logo.addEventListener('load',()=>{clearTimeout(t);if(!introDone)startIntro()},{once:true});logo.addEventListener('error',()=>{clearTimeout(t);endIntro()},{once:true})}
+
+/* ===== transición al regalo, dentro de la misma página ===== */
+function swap(from,to,reverse){
+  if(busy)return;busy=true;
+  const cont=[...from.children];
+  if(!RM){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}
+  cont.forEach(el=>el.classList.add('out'));
+  const done=()=>{from.classList.remove('in','vis');cont.forEach(el=>el.classList.remove('out'));from.setAttribute('aria-hidden','true');from.inert=true;
+    to.classList.add('vis');to.removeAttribute('aria-hidden');to.inert=false;
+    requestAnimationFrame(()=>{to.classList.add('in');to.querySelector('h1,h2').focus({preventScroll:true})});
+    if(to===p2)p1.style.visibility='hidden';else p1.style.visibility='';
+    setTimeout(()=>{busy=false},RM?0:650)};
+  RM?done():setTimeout(done,330);
+}
+$('discover').addEventListener('click',()=>swap(p1,p2));
+$('back').addEventListener('click',()=>{$('demo').hidden=true;swap(p2,p1)});
+
+/* ===== WhatsApp ===== */
+const wa=$('wa'),num=String(WHATSAPP_NUMBER).replace(/\D/g,'');
+if(/^\d{8,15}$/.test(num)){wa.href='https://wa.me/'+num+'?text='+encodeURIComponent(MENSAJE)}
+else{wa.removeAttribute('href');wa.setAttribute('role','button');wa.tabIndex=0;$('dmsg').textContent=MENSAJE;
+  const open=()=>{$('demo').hidden=false};wa.addEventListener('click',open);wa.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MENSAJE);$('cst').textContent='Copiado.'}catch(e){$('cst').textContent='Selecciona el texto para copiarlo.'}})}
+
+document.addEventListener('visibilitychange',()=>root.classList.toggle('paused',document.hidden));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gracias, Melany · D&amp;O</title>
+<meta name="claude:search" content="Landing de agradecimiento móvil de una agencia digital para una clienta, con una introducción animada del logotipo, una pantalla de agradecimiento y la revelación de un regalo audiovisual. El botón final abre WhatsApp con un mensaje preparado para solicitar el regalo. Estética editorial en rosa perla, lila y vino con tipografía Bodoni.">
+<meta name="theme-color" content="#FFF0F5">
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="assets/melany_logo_alpha.png" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{color-scheme:light;--vino:#5C152F;--cer:#B5185A;--rosa:#F1CDD9;--perla:#FFF0F5;--lila:#C5B5F4;--ff:'Bodoni Moda',Didot,Georgia,'Times New Roman',serif;--fs:'Manrope',-apple-system,'Segoe UI',Arial,sans-serif;--e:cubic-bezier(.16,1,.3,1);--pad:max(22px,env(safe-area-inset-left))}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--perla);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--perla);color:var(--vino);font:400 16px/1.5 var(--fs);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,svg{display:block;max-width:100%}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cer);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+
+/* ---------- fondo: rosa perla con iluminación rosa/lila y curvas finas (capas estáticas, solo transform) ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(80% 50% at 85% 30%,rgba(197,181,244,.42),transparent 70%),radial-gradient(90% 55% at 10% 72%,rgba(241,205,217,.85),transparent 70%),var(--perla)}
+.bg .sheen{position:absolute;left:-60%;top:-30%;width:220%;height:160%;background:linear-gradient(115deg,transparent 32%,rgba(197,181,244,.22) 44%,transparent 54%,transparent 60%,rgba(241,205,217,.4) 68%,transparent 78%);animation:drift 18s ease-in-out infinite alternate;will-change:transform}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes drift{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,-2%,0)}}
+.paused .bg .sheen{animation-play-state:paused}
+
+/* ---------- intro del logotipo ---------- */
+.intro{display:none}
+.js .intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--perla);padding:var(--pad);overflow:hidden}
+.intro .lila{position:absolute;top:-20%;bottom:-20%;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(197,181,244,.38) 50%,transparent);transform:translate3d(-120%,0,0) skewX(-12deg);opacity:0}
+.lw{position:relative;width:min(82vw,460px);aspect-ratio:1380/239}
+.lw img{width:100%;height:100%;opacity:0;transform:translate3d(0,12px,0) scale(.96)}
+.skip{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;min-width:44px;padding:12px 14px;border:0;background:none;color:rgba(92,21,47,.55);font:600 10.5px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.play .lw img{animation:logoIn .85s var(--e) .1s forwards,logoOut .4s cubic-bezier(.4,0,.2,1) 1.3s forwards}
+.play .lila{animation:lilaX 1.25s cubic-bezier(.45,0,.25,1) .2s forwards}
+.play.intro{animation:introOut .45s cubic-bezier(.4,0,.2,1) 1.35s forwards}
+@keyframes logoIn{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes logoOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.02)}}
+@keyframes lilaX{0%{opacity:0;transform:translate3d(-120%,0,0) skewX(-12deg)}20%,75%{opacity:1}100%{opacity:0;transform:translate3d(190%,0,0) skewX(-12deg)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* ---------- página ---------- */
+.app{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) var(--pad) max(16px,env(safe-area-inset-bottom));max-width:1120px;margin:0 auto}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 16px;border-bottom:1px solid rgba(92,21,47,.16)}
+.hd .do{width:clamp(62px,16.5vw,88px);height:auto}
+.hd .ml{width:clamp(140px,41vw,212px);height:auto}
+main{flex:1;display:grid;place-items:center;padding:clamp(28px,7vh,72px) 0}
+.panel{grid-area:1/1;width:100%;max-width:620px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.eb{font:700 clamp(9.5px,2.6vw,11.5px)/1.3 var(--fs);letter-spacing:.26em;text-transform:uppercase;color:var(--cer);margin:0 0 clamp(18px,4.5vw,28px)}
+h1,h2{font:400 clamp(46px,15.5vw,104px)/1.04 var(--ff);letter-spacing:.005em;margin:0;color:var(--vino)}
+h2{font-size:clamp(40px,12.8vw,88px);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--cer);letter-spacing:.02em}
+.ln{display:block;overflow:hidden;padding:0 .14em .12em;margin:0 -.14em -.12em}
+.ln>span{display:block}
+.rule{width:46px;height:1px;background:var(--cer);opacity:.7;margin:clamp(22px,5vw,32px) 0 clamp(18px,4vw,24px);transform-origin:center}
+.txt{font-size:clamp(15px,4.2vw,19px);line-height:1.55;margin:0;color:var(--vino)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;cursor:pointer;text-decoration:none;border-radius:5px;transition:background-color .35s var(--e),color .35s var(--e)}
+.discover{margin-top:clamp(36px,9vw,56px);width:100%;max-width:300px;padding:14px 26px;border:1px solid var(--vino);background:rgba(255,240,245,.55);font:600 clamp(15px,4vw,17px)/1 var(--fs);color:var(--vino)}
+@media (hover:hover){.discover:hover{background:var(--vino);color:var(--perla)}.wa:hover{background:#74203f}.back:hover{color:var(--vino)}}
+.gift{width:clamp(62px,16vw,84px);margin:clamp(22px,5.6vw,32px) 0 clamp(16px,4.2vw,22px);color:var(--cer)}
+.gift path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.wa{margin-top:clamp(26px,6.6vw,38px);width:100%;max-width:420px;padding:16px 22px;background:var(--vino);color:#fff;font:700 clamp(14px,3.9vw,16px)/1.2 var(--fs);border:0;box-shadow:0 14px 30px -18px rgba(92,21,47,.6)}
+.sign{font:400 italic clamp(14px,3.8vw,16px)/1.4 var(--ff);color:var(--vino);margin:22px 0 0;letter-spacing:.04em}
+.back{margin-top:16px;min-height:44px;padding:10px 12px;border:0;background:none;color:rgba(92,21,47,.55);font:600 10.5px/1 var(--fs);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.ft{padding:16px 0 6px;border-top:1px solid rgba(92,21,47,.16);text-align:center;font:700 clamp(9px,2.5vw,10.5px)/1.4 var(--fs);letter-spacing:.22em;text-transform:uppercase;color:var(--vino)}
+
+/* ---------- coreografía (solo transform y opacity) ---------- */
+.js .p2{visibility:hidden}
+.js .a{opacity:0}
+.js .a.up{transform:translate3d(0,12px,0)}
+.js .ln>span{transform:translate3d(0,110%,0)}
+.js .rule{transform:scaleX(0)}
+.js .hd{opacity:0;transform:translate3d(0,-6px,0)}
+.js .ft{opacity:0}
+.js .gift path{stroke-dasharray:1;stroke-dashoffset:1}
+.in .ln>span{transform:none;transition:transform .78s var(--e) var(--t,0s)}
+.in .a{opacity:1;transform:none;transition:opacity .72s var(--e) var(--t,0s),transform .72s var(--e) var(--t,0s)}
+.in .rule{transform:none;transition:transform .7s var(--e) var(--t,0s)}
+.in .gift path{stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.2,1) var(--t,0s)}
+.on .hd,.on .ft{opacity:1;transform:none;transition:opacity .6s var(--e),transform .6s var(--e)}
+.p2.vis{visibility:visible}
+.panel .out{opacity:0!important;transform:translate3d(0,-20px,0)!important;transition:opacity .34s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1)!important}
+@media (min-width:900px){.app{padding-left:48px;padding-right:48px}.panel{max-width:720px}}
+@media (max-height:620px){main{padding:20px 0}.discover{margin-top:28px}.gift{margin:14px 0 10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .intro{display:none}.js .a,.js .ln>span,.js .rule,.js .hd,.js .ft,.js .gift path{opacity:1;transform:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+ <div class="sheen"></div>
+ <svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width=".7"><path stroke="#B5185A" opacity=".12" d="M330 -20C420 160 300 300 380 470S420 760 330 900"/><path stroke="#C5B5F4" opacity=".5" d="M352 -20C440 170 322 300 402 470S442 760 352 900"/><path stroke="#B5185A" opacity=".08" d="M-30 520C80 600 60 720 150 880"/></g></svg>
+</div>
+
+<div class="intro" id="intro">
+ <div class="lila" aria-hidden="true"></div>
+ <div class="lw"><img src="assets/melany_logo_alpha.png" width="1380" height="239" alt="Melany Durán, especialista en ventas" fetchpriority="high" decoding="async"></div>
+ <button class="skip" type="button" id="skip">Omitir</button>
+</div>
+
+<div class="app" id="app">
+ <header class="hd">
+  <img class="do" src="assets/do_marca_web_vino.svg" width="480" height="235" alt="D&amp;O Agencia Digital">
+  <img class="ml" src="assets/melany_logo_alpha.png" width="1380" height="239" alt="Melany Durán, especialista en ventas">
+ </header>
+ <main>
+  <section class="panel p1" id="p1" aria-labelledby="h1">
+   <p class="eb a" style="--t:0s">Tu talento merece brillar</p>
+   <h1 id="h1" tabindex="-1"><span class="ln"><span style="--t:.08s">Gracias,</span></span><span class="ln"><span style="--t:.23s"><em>Melany.</em></span></span></h1>
+   <div class="rule" style="--t:.4s" aria-hidden="true"></div>
+   <p class="txt a up" style="--t:.46s">Gracias por compartir tu visión<br>y permitirnos imaginar una nueva<br>etapa para tu marca.</p>
+   <button class="btn discover a up" style="--t:.62s" type="button" id="discover">Descubrir <span aria-hidden="true">↓</span></button>
+  </section>
+  <section class="panel p2" id="p2" aria-labelledby="h2" aria-hidden="true" inert>
+   <p class="eb a" style="--t:0s">De nosotros para ti</p>
+   <h2 id="h2" tabindex="-1"><span class="ln"><span style="--t:.06s">Un detalle.</span></span><span class="ln"><span style="--t:.21s"><em>Tu regalo.</em></span></span></h2>
+   <svg class="gift" viewBox="0 0 64 70" aria-hidden="true" style="--t:.32s"><path pathLength="1" d="M32 14C28 6 21 5 21 10S28 14 32 14C36 14 43 15 43 10S36 6 32 14Z"/><path pathLength="1" d="M32 14 56 26 32 38 8 26Z"/><path pathLength="1" d="M12 34V52L32 63 52 52V34"/><path pathLength="1" d="M32 44V63"/><path pathLength="1" d="M12 34 32 44 52 34"/></svg>
+   <p class="txt a up" style="--t:.44s">Contenido audiovisual creado<br>especialmente para tu marca.</p>
+   <a class="btn wa a up" style="--t:.58s" id="wa" href="https://wa.me/593994046073?text=%C2%A1Hola%2C%20David%20y%20Oliver%21%20Muchas%20gracias%20por%20este%20detalle%20y%20por%20el%20trabajo%20que%20prepararon%20para%20mi%20marca.%20Me%20encantar%C3%ADa%20recibir%20mis%20videos.%20%C2%A1Gracias%2C%20equipo%20D%26O%21%20%E2%80%94%20Melany%20Dur%C3%A1n" rel="noopener">Recibir mi regalo por WhatsApp</a>
+   <p class="sign a" style="--t:.72s">Con aprecio, David y Oliver.</p>
+   <button class="back a" style="--t:.8s" type="button" id="back">↺ Volver al agradecimiento</button>
+  </section>
+ </main>
+ <footer class="ft">Bien construida &amp; bien contada</footer>
+</div>
+
+<script>
+{
+const $=s=>document.getElementById(s),root=document.documentElement,app=$('app'),intro=$('intro'),p1=$('p1'),p2=$('p2');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let busy=false,introDone=false,timers=[];
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function showPage(){app.classList.add('on');p1.classList.add('in')}
+function endIntro(){if(introDone)return;introDone=true;timers.forEach(clearTimeout);timers=[];intro.remove();showPage()}
+function startIntro(){intro.classList.add('play');later(showPage,1450);later(endIntro,1820)}
+$('skip').addEventListener('click',endIntro);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!introDone)endIntro()});
+const logo=intro.querySelector('img');
+if(RM)endIntro();
+else if(logo.complete&&logo.naturalWidth)startIntro();
+else{const t=setTimeout(endIntro,1200);logo.addEventListener('load',()=>{clearTimeout(t);if(!introDone)startIntro()},{once:true});logo.addEventListener('error',()=>{clearTimeout(t);endIntro()},{once:true})}
+
+/* crossfade entre composiciones dentro de la misma landing */
+function swap(from,to){
+  if(busy)return;busy=true;
+  const cont=[...from.children];
+  cont.forEach(el=>el.classList.add('out'));
+  const done=()=>{from.classList.remove('in','vis');cont.forEach(el=>el.classList.remove('out'));from.setAttribute('aria-hidden','true');from.inert=true;
+    to.classList.add('vis');to.removeAttribute('aria-hidden');to.inert=false;
+    p1.style.visibility=to===p2?'hidden':'';
+    requestAnimationFrame(()=>{to.classList.add('in');to.querySelector('h1,h2').focus({preventScroll:true})});
+    setTimeout(()=>{busy=false},RM?0:600)};
+  RM?done():setTimeout(done,300);
+}
+$('discover').addEventListener('click',()=>swap(p1,p2));
+$('back').addEventListener('click',()=>swap(p2,p1));
+document.addEventListener('visibilitychange',()=>root.classList.toggle('paused',document.hidden));
+}
+</script>
+</body>
+</html>
